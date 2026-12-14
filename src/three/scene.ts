@@ -22,6 +22,8 @@ import {
   SNOW_VERTEX,
 } from './glsl'
 import { buildGold, buildInkTree } from './tree'
+import { buildLanternTree, type LanternTreeController } from './lanternTree'
+import { buildStarMoon, type StarMoonController } from './starMoon'
 import { buildDecor } from './decor'
 import { buildInkGiftBoxes, type GiftActionKind, type InkGiftCollection } from './giftBox'
 import { buildAdventOrnaments, type AdventOrnamentsController } from './advent'
@@ -49,7 +51,7 @@ const FORM_VALUE: Record<Form, number> = { tree: 0, ginger: 1, snow: 2 }
 
 const TREE_HEIGHT = 3.2
 const TREE_RADIUS = 1.22
-const STAR_POS = new THREE.Vector3(0, TREE_HEIGHT + 0.16, 0)
+const STAR_POS = new THREE.Vector3(0, TREE_HEIGHT + 0.2, 0)
 const INTRO_DURATION_S = 2.0
 
 interface FireworksState {
@@ -129,6 +131,8 @@ export class InkScene {
   private readonly cameraRig = new CameraRig()
 
   private tree: THREE.Points | null = null
+  private lanternTree: LanternTreeController | null = null
+  private starMoon: StarMoonController | null = null
   private gold: THREE.Points | null = null
   private decor: THREE.Points | null = null
   private snow: THREE.Points | null = null
@@ -361,6 +365,16 @@ export class InkScene {
       ;(this.tree.material as THREE.Material).dispose()
       this.tree = null
     }
+    if (this.lanternTree) {
+      this.scene.remove(this.lanternTree.group)
+      this.lanternTree.dispose()
+      this.lanternTree = null
+    }
+    if (this.starMoon) {
+      this.scene.remove(this.starMoon.group)
+      this.starMoon.dispose()
+      this.starMoon = null
+    }
     if (this.gold) {
       this.scene.remove(this.gold)
       this.gold.geometry.dispose()
@@ -422,8 +436,20 @@ export class InkScene {
     const points = new THREE.Points(geometry, material)
     points.frustumCulled = false
     points.renderOrder = 2
+    points.visible = false
     this.scene.add(points)
     this.tree = points
+
+    // 宣纸叠层折扇宫灯圣诞树（替代旧版脏墨粒子树本体）
+    this.lanternTree = buildLanternTree({
+      height: TREE_HEIGHT,
+      radius: TREE_RADIUS,
+    })
+    this.scene.add(this.lanternTree.group)
+
+    // 3D 立体描金折纸星 + 散墨清月
+    this.starMoon = buildStarMoon({ starPos: STAR_POS })
+    this.scene.add(this.starMoon.group)
 
     const goldBuild = buildGold(TREE_HEIGHT, TREE_RADIUS)
     this.goldUniforms = {
@@ -1052,6 +1078,7 @@ export class InkScene {
       const capAspect = width / height
       this.camera.aspect = capAspect
       this.cameraRig.setAspect(capAspect)
+      this.starMoon?.setAspect(capAspect)
       this.camera.updateProjectionMatrix()
       this.cameraRig.update(0, this.camera, this.lookAt)
       this.updateProjectionUniforms()
@@ -1064,6 +1091,7 @@ export class InkScene {
       const restoreAspect = this.aspect()
       this.camera.aspect = restoreAspect
       this.cameraRig.setAspect(restoreAspect)
+      this.starMoon?.setAspect(restoreAspect)
       this.camera.updateProjectionMatrix()
       this.cameraRig.update(0, this.camera, this.lookAt)
       this.updateProjectionUniforms()
@@ -1152,6 +1180,39 @@ export class InkScene {
     if (this.inkUniforms.uSwirl) this.inkUniforms.uSwirl.value = this.tornado
     if (this.inkUniforms.uSnowFall) this.inkUniforms.uSnowFall.value = this.snowFall
     if (this.inkUniforms.uIntro) this.inkUniforms.uIntro.value = this.intro
+
+    // 树形静止时彻底隐藏旧版墨粒子，仅在散墨成西湖山水或切姜饼人/雪花雨时平滑接管
+    const particleReveal = Math.max(
+      1 - treeWeight,
+      THREE.MathUtils.smoothstep(this.morph, 0.05, 0.34),
+    )
+    const particleCount = PARTICLE_BUDGET[this.quality]
+    if (this.inkUniforms.uOpacity) {
+      this.inkUniforms.uOpacity.value = 0.9 * Math.min(1, 13000 / particleCount) * particleReveal
+    }
+    if (this.tree) {
+      this.tree.visible = particleReveal > 0.005
+    }
+
+    this.lanternTree?.update({
+      time: this.time,
+      dt,
+      intro: this.intro,
+      morph: this.morph,
+      treeWeight,
+      nightWeight: this.nightWeight,
+      tornado: this.tornado,
+    })
+
+    this.starMoon?.update({
+      time: this.time,
+      intro: this.intro,
+      morph: this.morph,
+      treeWeight,
+      nightWeight: this.nightWeight,
+      tornado: this.tornado,
+      aspect: this.aspect(),
+    })
 
     if (this.goldUniforms.uTime) this.goldUniforms.uTime.value = this.time
     if (this.goldUniforms.uProgress) this.goldUniforms.uProgress.value = this.morph
@@ -1327,6 +1388,16 @@ export class InkScene {
       this.scene.remove(object)
       object.geometry.dispose()
       ;(object.material as THREE.Material).dispose()
+    }
+    if (this.lanternTree) {
+      this.scene.remove(this.lanternTree.group)
+      this.lanternTree.dispose()
+      this.lanternTree = null
+    }
+    if (this.starMoon) {
+      this.scene.remove(this.starMoon.group)
+      this.starMoon.dispose()
+      this.starMoon = null
     }
     if (this.advent) {
       this.scene.remove(this.advent.group)

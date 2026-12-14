@@ -68,22 +68,14 @@ void main() {
   ) - 0.5;
   pos += n * arc * (0.28 + r * 0.45);
 
-  // 与树同步的静止墨流，挂饰贴枝轻晃
+  // 与宣纸折扇宫灯树同步的轻晃，紧贴折扇檐角外侧不穿模
   float calm = 1.0 - p;
-  float hNorm = clamp(position.y / 3.2, 0.0, 1.0);
-  float flow = uTime * 0.34;
-  float phase = position.y * 1.55 + position.x * 0.45 + position.z * 0.35 + aSeed.x * 0.2;
-  float wander = sin(flow + phase) * 0.58 + sin(flow * 0.63 + phase * 1.9 + 1.7) * 0.28;
-  float amp = (0.034 + hNorm * hNorm * 0.082) * calm;
-  pos.x += wander * amp;
-  pos.z += cos(flow * 0.82 + phase * 1.27) * amp * 0.88;
-  pos.y += sin(flow * 0.71 + phase * 0.86) * amp * 0.46;
-  pos.y += sin(flow * 0.5 - hNorm * 1.25) * 0.03 * calm * (0.45 + hNorm);
-
-  float twist = sin(flow * 0.31) * 0.026 * calm;
-  float twistC = cos(twist);
-  float twistS = sin(twist);
-  pos.xz = mat2(twistC, -twistS, twistS, twistC) * pos.xz;
+  float hNorm = clamp((position.y - 0.18) / 3.02, 0.0, 1.0);
+  float gentleRot = sin(uTime * 0.55 + hNorm * 4.2) * (0.025 + hNorm * 0.03) * calm;
+  float rc = cos(gentleRot);
+  float rs = sin(gentleRot);
+  pos.xz = mat2(rc, -rs, rs, rc) * pos.xz;
+  pos.y += sin(uTime * 1.1 + aSeed.x * 6.2831) * 0.008 * calm;
 
   // 点击轻晃动画
   if (aWobble > 0.001) {
@@ -95,12 +87,12 @@ void main() {
   float swirl = uSwirl * (1.0 - p);
   if (swirl > 0.001) {
     float hh = clamp(position.y / 3.2, 0.0, 1.0);
-    float ang = swirl * (uTime * (1.6 + hh * 3.6) + hh * 7.0 + aSeed.y * 6.2831);
+    float ang = swirl * (uTime * (1.8 + hh * 2.8) + hh * 4.5 + aSeed.y * 3.1415);
     float sc = cos(ang);
     float ss = sin(ang);
     pos.xz = mat2(sc, -ss, ss, sc) * pos.xz;
-    pos.xz *= 1.0 + swirl * (0.18 - hh * 0.22);
-    pos.y += swirl * sin(uTime * 1.2 + hh * 9.0 + aSeed.z * 6.2831) * 0.07;
+    pos.xz *= 1.0 + swirl * (0.10 - hh * 0.08);
+    pos.y += swirl * (hh * 0.24 + sin(uTime * 1.6 + hh * 6.0) * 0.04);
   }
 
   vec4 mv = modelViewMatrix * vec4(pos, 1.0);
@@ -282,15 +274,15 @@ export function buildAdventOrnaments(height: number, radius: number): AdventOrna
   const worldPositions: THREE.Vector3[] = []
   const motifNames: AdventMotif[] = []
 
-  const radiusAt = (t: number) => radius * Math.pow(Math.max(0, 1 - t), 0.86)
+  const radiusAt = (t: number) => radius * Math.pow(Math.max(0, 1 - t * 0.96), 0.92)
 
   for (let i = 0; i < count; i++) {
     const u = i / (count - 1)
     const t = 0.12 + u * 0.76
     const angle = i * GOLDEN_ANGLE + 0.45
-    const r = radiusAt(t) * 1.03
+    const r = radiusAt(t) * 1.075
     const x = Math.cos(angle) * r
-    const y = BASE_Y + t * (height - BASE_Y)
+    const y = BASE_Y + t * (height - BASE_Y) + 0.04
     const z = Math.sin(angle) * r
 
     const i3 = i * 3

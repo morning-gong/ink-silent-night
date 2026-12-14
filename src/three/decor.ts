@@ -58,7 +58,8 @@ export function buildDecor(height: number, radius: number): DecorGeometry {
   const sizes = new Float32Array(count)
   const kinds = new Float32Array(count)
 
-  const radiusAt = (t: number) => radius * Math.pow(Math.max(0, 1 - t), 0.86)
+  // 对齐宣纸折扇宫灯树外缘包络，让所有挂饰优雅悬于折扇檐角外侧
+  const radiusAt = (t: number) => radius * Math.pow(Math.max(0, 1 - t * 0.96), 0.92)
 
   let index = 0
   const push = (
@@ -92,79 +93,81 @@ export function buildDecor(height: number, radius: number): DecorGeometry {
     index++
   }
 
-  // 朱果：藏在枝梢内侧一点，像点上去的朱砂；大小与疏密都有变化
+  // 朱砂漆珠：沿 9 层折扇檐角错落悬垂
   for (let i = 0; i < counts.bauble; i++) {
-    const t = 0.08 + rand() * 0.82
-    const angle = rand() * TAU
-    const rr = radiusAt(t) * (0.8 + rand() * 0.22)
-    const y = BASE_Y + t * (height - BASE_Y) - 0.02 - rand() * 0.04
-    const big = rand() < 0.18
+    const tier = i % 8
+    const t = 0.08 + (tier / 8) * 0.78 + rand() * 0.03
+    const angle = i * 2.39996 + rand() * 0.16
+    const rr = radiusAt(t) * (1.03 + rand() * 0.04)
+    const y = BASE_Y + t * (height - BASE_Y) + 0.03
+    const big = i % 6 === 0
     push(
       Math.cos(angle) * rr,
       y,
       Math.sin(angle) * rr,
-      big ? 0.1 + rand() * 0.035 : 0.06 + rand() * 0.045,
+      big ? 0.095 + rand() * 0.025 : 0.062 + rand() * 0.028,
       DECOR_KIND.bauble,
     )
   }
 
-  // 金珠灯串：贴着树身绕 4 圈多一点，隔一段放一颗大金珠当铃
+  // 暖金串灯微光：紧贴 3D 流金丝带盘绕 3.55 圈
   for (let i = 0; i < counts.bead; i++) {
     const u = i / (counts.bead - 1)
-    const t = 0.04 + u * 0.9
-    const angle = u * TAU * 4.6 + 0.6
-    const rr = radiusAt(t) * 1.035
-    const y = BASE_Y + t * (height - BASE_Y) + Math.sin(angle * 1.5) * 0.012
-    const big = i % 12 === 0
+    const t = 0.07 + u * 0.85
+    const angle = u * TAU * 3.55 + 0.5
+    const rr = radiusAt(t) * 1.048
+    const y = 0.14 + t * (height - 0.14) - Math.sin(u * Math.PI * 16) * 0.012
+    const big = i % 10 === 0
     push(
       Math.cos(angle) * rr,
       y,
       Math.sin(angle) * rr,
-      big ? 0.052 + rand() * 0.018 : 0.022 + rand() * 0.016,
+      big ? 0.056 + rand() * 0.014 : 0.024 + rand() * 0.014,
       DECOR_KIND.bead,
     )
   }
 
-  // 雪团：落在枝梢外侧，纸白的一小撮，让整棵树有雪夜的冷意
+  // 微霜星点：点缀在折扇外沿的清透雪晶微闪
   for (let i = 0; i < counts.snow; i++) {
-    const t = 0.1 + rand() * 0.84
+    const t = 0.09 + rand() * 0.82
     const angle = rand() * TAU
-    const rr = radiusAt(t) * (0.94 + rand() * 0.14)
-    const y = BASE_Y + t * (height - BASE_Y) - 0.01 - rand() * 0.03
+    const rr = radiusAt(t) * (1.03 + rand() * 0.05)
+    const y = BASE_Y + t * (height - BASE_Y) + 0.04
     push(
       Math.cos(angle) * rr,
       y,
       Math.sin(angle) * rr,
-      0.035 + rand() * 0.052,
+      0.036 + rand() * 0.032,
       DECOR_KIND.snow,
     )
   }
 
-  // 朱金小彩带：斜斜系在枝上，增加一点节日的“动”
+  // 宫灯朱金流苏：垂挂在折扇檐尖之下
   for (let i = 0; i < counts.ribbon; i++) {
-    const t = 0.16 + rand() * 0.7
-    const angle = rand() * TAU
-    const rr = radiusAt(t) * (0.9 + rand() * 0.12)
-    const y = BASE_Y + t * (height - BASE_Y) - 0.02 - rand() * 0.03
+    const tier = i % 7
+    const t = 0.06 + (tier / 7) * 0.72
+    const angle = i * 2.39996 + 1.15
+    const rr = radiusAt(t) * 1.055
+    const y = BASE_Y + t * (height - BASE_Y) - 0.01
     push(
       Math.cos(angle) * rr,
       y,
       Math.sin(angle) * rr,
-      0.085 + rand() * 0.07,
+      0.092 + rand() * 0.032,
       DECOR_KIND.ribbon,
     )
   }
 
-  // 小蜡烛：沿树身错落摆 7 支，火苗在枝头轻轻晃
+  // 枝头小蜡烛：沿中下层折扇外缘错落摆 7 支
   for (let i = 0; i < counts.candle; i++) {
-    const t = 0.2 + (i / counts.candle) * 0.66 + rand() * 0.03
+    const t = 0.14 + (i / counts.candle) * 0.66
     const angle = i * 2.39996 + 0.9
-    const rr = radiusAt(t) * (0.72 + rand() * 0.12)
+    const rr = radiusAt(t) * 1.04
     push(
       Math.cos(angle) * rr,
-      BASE_Y + t * (height - BASE_Y) + 0.01,
+      BASE_Y + t * (height - BASE_Y) + 0.06,
       Math.sin(angle) * rr,
-      0.11 + rand() * 0.045,
+      0.105 + rand() * 0.025,
       DECOR_KIND.candle,
       0.9,
     )

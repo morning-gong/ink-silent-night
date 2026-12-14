@@ -166,6 +166,13 @@ try {
   await transpile('src/core/device.ts', 'device.mjs')
   await transpile('src/core/theme.ts', 'theme.mjs')
   await transpile('src/core/fontChars.ts', 'fontChars.mjs', { './advent': './advent.mjs' })
+  await transpile('src/three/glsl/noise.ts', 'noise.mjs')
+  await transpile('src/three/glsl/gold.ts', 'gold.mjs', { './noise': './noise.mjs' })
+  await transpile('src/three/lanternTree.ts', 'lanternTree.mjs', { './glsl/noise': './noise.mjs' })
+  await transpile('src/three/starMoon.ts', 'starMoon.mjs', {
+    './glsl/noise': './noise.mjs',
+    './glsl/gold': './gold.mjs',
+  })
   await transpile('src/three/tree.ts', 'tree.mjs')
   await transpile('src/three/decor.ts', 'decor.mjs')
   await transpile('src/three/giftBox.ts', 'giftBox.mjs')
@@ -202,6 +209,12 @@ try {
   )
   const { buildInkTree, buildGold, TREE_LAYER, INK_TINT } = await import(
     pathToFileURL(path.join(tempDir, 'tree.mjs')).href
+  )
+  const { buildLanternTree, lanternOuterRadius } = await import(
+    pathToFileURL(path.join(tempDir, 'lanternTree.mjs')).href
+  )
+  const { buildStarMoon } = await import(
+    pathToFileURL(path.join(tempDir, 'starMoon.mjs')).href
   )
   const { buildDecor, buildGifts, DECOR_KIND } = await import(
     pathToFileURL(path.join(tempDir, 'decor.mjs')).href
@@ -931,6 +944,29 @@ try {
     collection.setAllClosed()
     assert.equal(collection.boxes[0].open, false)
     collection.dispose()
+  })
+
+  check('宣纸叠层折扇宫灯树与 3D 描金星/清月状态切换正确', () => {
+    const lantern = buildLanternTree({ height: 3.2, radius: 1.22 })
+    assert.equal(lantern.tierCount, 9)
+    assert.ok(lanternOuterRadius(0, 1.22) > lanternOuterRadius(0.5, 1.22))
+    assert.ok(lanternOuterRadius(0.5, 1.22) > lanternOuterRadius(1, 1.22))
+    lantern.update({ time: 1.0, dt: 0.016, intro: 1, morph: 0, treeWeight: 1, nightWeight: 0, tornado: 0 })
+    assert.equal(lantern.group.visible, true)
+    // 散墨完成时宫灯树自动隐藏让位于西湖山水
+    lantern.update({ time: 2.0, dt: 0.016, intro: 1, morph: 1, treeWeight: 1, nightWeight: 0, tornado: 0 })
+    assert.equal(lantern.group.visible, false)
+    lantern.dispose()
+
+    const starMoon = buildStarMoon({ starPos: { x: 0, y: 3.4, z: 0 } })
+    assert.equal(starMoon.group.children.length, 2)
+    starMoon.update({ time: 1.0, intro: 1, morph: 0, treeWeight: 1, nightWeight: 0, tornado: 0, aspect: 16 / 9 })
+    assert.equal(starMoon.group.children[0].visible, true)
+    assert.equal(starMoon.group.children[1].visible, false)
+    starMoon.update({ time: 2.0, intro: 1, morph: 1, treeWeight: 1, nightWeight: 1, tornado: 0, aspect: 16 / 9 })
+    assert.equal(starMoon.group.children[0].visible, false)
+    assert.equal(starMoon.group.children[1].visible, true)
+    starMoon.dispose()
   })
 
   check('默认镜头构图与窄屏竖屏拉远倍率符合规范', () => {

@@ -40,9 +40,9 @@ void main() {
   float dist = length(d);
   float body = smoothstep(0.52, 0.04, dist);
 
-  // 湿墨缓缓渗开：呼吸幅度很小，但一直不停
+  // 极轻的树后水韵留白，不抢折扇宫灯树的清雅轮廓
   float breath = 0.78 + 0.22 * sin(uTime * 0.09 + n2 * 3.0);
-  float a = (cloud * 0.14 + rim * 0.05 + body * 0.06) * breath;
+  float a = (cloud * 0.055 + rim * 0.022 + body * 0.025) * breath;
   a *= smoothstep(0.0, 0.22, uv.x) * smoothstep(1.0, 0.78, uv.x);
   a *= smoothstep(0.0, 0.18, uv.y) * smoothstep(1.0, 0.8, uv.y);
   if (a < 0.004) discard;
