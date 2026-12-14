@@ -1,0 +1,243 @@
+/* 响应式与动画关键帧（390×844 竖屏、844×390 横屏、平板与桌面） */
+@media (max-width: 760px) {
+  .masthead {
+    bottom: calc(18px + env(safe-area-inset-bottom));
+    max-width: calc(100vw - 144px);
+  }
+
+  .masthead .title {
+    font-size: var(--text-title-mobile);
+    letter-spacing: 0.1em;
+    text-indent: 0.1em;
+  }
+
+  .masthead .subtitle {
+    font-size: 12px;
+    letter-spacing: 0.06em;
+  }
+
+  .gift-tag-toast {
+    max-width: calc(100vw - 92px);
+  }
+
+  .snow-globe-shell {
+    top: calc(108px + env(safe-area-inset-top));
+  }
+
+  .snow-globe-preview {
+    right: 0;
+    top: 60px;
+    width: min(200px, calc(100vw - 28px));
+  }
+
+  .greeting-body {
+    grid-template-columns: 1fr;
+    padding: 12px 14px;
+  }
+
+  .greeting-head {
+    padding: 12px 14px;
+  }
+
+  .greeting-actions {
+    padding: 10px 14px 12px;
+    justify-content: stretch;
+  }
+
+  .greeting-actions .ink-btn {
+    flex: 1 1 auto;
+  }
+
+  .popup-card {
+    grid-template-columns: 1fr;
+    padding: 16px;
+    gap: 14px;
+  }
+
+  .popup-shortcuts {
+    grid-template-columns: 1fr;
+  }
+
+  .popup-guide-head,
+  .popup-guide-foot {
+    padding: 12px 14px;
+    flex-wrap: wrap;
+  }
+
+  .popup-dots {
+    order: -1;
+    flex: 1 0 100%;
+  }
+}
+
+/* 横屏矮屏（如 844×390 手机横屏）：精简标题间距贴底边，不遮挡礼盒与树脚 */
+@media (max-height: 540px) {
+  .masthead {
+    bottom: calc(8px + env(safe-area-inset-bottom));
+  }
+
+  .masthead .title {
+    font-size: clamp(22px, 4.8vw, 32px);
+  }
+
+  .masthead .subtitle {
+    margin-top: 2px;
+    font-size: 12px;
+  }
+
+  .corner-ornament {
+    bottom: calc(8px + env(safe-area-inset-bottom));
+    min-height: 46px;
+  }
+
+  .ornament-svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .snow-globe-shell {
+    top: calc(14px + env(safe-area-inset-top));
+    right: calc(74px + env(safe-area-inset-right));
+  }
+
+  .first-hint-gift {
+    bottom: calc(68px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes drawer-in {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes card-flip {
+  from {
+    opacity: 0;
+    transform: rotateY(-6deg) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: rotateY(0) translateY(0);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fallback-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes guide-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.988);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes bell-swing {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  18% {
+    transform: rotate(14deg);
+  }
+  38% {
+    transform: rotate(-12deg);
+  }
+  58% {
+    transform: rotate(8deg);
+  }
+  78% {
+    transform: rotate(-5deg);
+  }
+}
+
+@keyframes wax-stamp {
+  0% {
+    opacity: 0;
+    transform: scale(1.75) rotate(-14deg);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(0.95) rotate(4deg);
+  }
+  55% {
+    transform: scale(1.03) rotate(0deg);
+  }
+  100% {
+    opacity: 0.95;
+    transform: scale(1) rotate(3deg);
+  }
+}
+
+@keyframes drop {
+  0%,
+  100% {
+    transform: translateY(-6px) scale(0.7);
+    opacity: 0.35;
+  }
+  45% {
+    transform: translateY(6px) scale(1);
+    opacity: 0.95;
+  }
+  60% {
+    transform: translateY(8px) scale(1.2);
+    opacity: 0.6;
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}

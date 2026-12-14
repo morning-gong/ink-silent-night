@@ -1,0 +1,68 @@
+/* 左下水墨铃铛 & 右下水墨信封 */
+.corner-ornament {
+  position: absolute;
+  bottom: calc(max(14px, 2.6vh) + env(safe-area-inset-bottom));
+  z-index: 8;
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 52px;
+  min-height: 56px;
+  padding: 6px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.28s ease, opacity 0.28s ease, background 0.28s ease, border-color 0.28s ease;
+}
+
+.corner-ornament:hover:not(:disabled) {
+  background: var(--glass-bg);
+  border-color: var(--glass-border);
+  transform: translateY(-2px);
+}
+
+.corner-ornament:active:not(:disabled) {
+  transform: translateY(0) scale(0.97);
+}
+
+.corner-ornament:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.bell-btn {
+  left: calc(clamp(12px, 2.4vw, 30px) + env(safe-area-inset-left));
+}
+
+.bell-btn.on .corner-label {
+  color: var(--cinnabar);
+}
+
+.bell-btn.swinging .ornament-svg {
+  transform-origin: 50% 10%;
+  animation: bell-swing 0.9s ease-in-out;
+}
+
+.envelope-btn {
+  right: calc(clamp(12px, 2.4vw, 30px) + env(safe-area-inset-right));
+}
+
+.ornament-svg {
+  width: 34px;
+  height: 34px;
+  display: block;
+}
+
+.corner-label {
+  font-family: var(--font-serif);
+  font-size: 12px;
+  line-height: 1.1;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+}

@@ -1,0 +1,248 @@
+/* 右上「致你」水墨礼签与设置抽屉 */
+.gift-tag-trigger {
+  position: absolute;
+  top: 0;
+  right: calc(clamp(14px, 2.4vw, 30px) + env(safe-area-inset-right));
+  z-index: 12;
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 48px;
+  min-height: 76px;
+  padding: env(safe-area-inset-top) 4px 6px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gift-tag-trigger:hover {
+  transform: translateY(4px);
+}
+
+.gift-tag-trigger:active {
+  transform: translateY(7px);
+}
+
+.gift-tag-cord {
+  display: block;
+  width: 2px;
+  height: 22px;
+  background: linear-gradient(180deg, var(--cinnabar), rgba(163, 59, 46, 0.72));
+}
+
+.gift-tag-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px 10px;
+  min-width: 44px;
+  border: 1px solid var(--glass-border);
+  border-radius: 3px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: var(--shadow);
+}
+
+.gift-tag-hole {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: 1.5px solid var(--cinnabar);
+  background: var(--paper);
+}
+
+.gift-tag-calligraphy {
+  font-family: var(--font-calligraphy);
+  font-size: 18px;
+  line-height: 1.15;
+  writing-mode: vertical-rl;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+}
+
+/* 展开抽屉 */
+.gift-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 36;
+  display: flex;
+  justify-content: flex-end;
+  padding: calc(14px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));
+  background: rgba(15, 20, 30, 0.22);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  animation: fade-in 0.2s ease both;
+}
+
+.gift-drawer {
+  width: min(390px, 100%);
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--glass-border);
+  border-radius: 6px;
+  background: var(--paper-hi);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  animation: drawer-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.gift-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.gift-drawer-kicker {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: var(--cinnabar);
+}
+
+.gift-drawer-head h2 {
+  margin: 2px 0 0;
+  font-family: var(--font-calligraphy);
+  font-size: 26px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  color: var(--ink);
+}
+
+.gift-drawer-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.drawer-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.drawer-section + .drawer-section {
+  padding-top: 14px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.drawer-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.drawer-subhead {
+  margin-top: 6px;
+}
+
+.drawer-section-head h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+
+.drawer-section-head span {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--ink-faint);
+}
+
+.advent-count {
+  color: var(--cinnabar) !important;
+  font-weight: 500;
+}
+
+/* 三视图缩略按钮 */
+.drawer-view-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.drawer-tile {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 76px;
+  padding: 8px 6px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--glass-bg);
+  color: var(--ink-soft);
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.drawer-tile:not(.on):hover:not(:disabled) {
+  color: var(--ink);
+  border-color: var(--ink-faint);
+}
+
+.drawer-tile.on {
+  color: var(--paper-hi);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+[data-theme="night"] .drawer-tile.on {
+  color: var(--paper-deep);
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+.drawer-tile kbd {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  opacity: 0.72;
+}
+
+.view-thumb {
+  width: 26px;
+  height: 26px;
+}
+
+.drawer-chip-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.drawer-segmented {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.gift-drawer-foot {
+  padding: 12px 18px;
+  border-top: 1px solid var(--line-soft);
+  background: var(--ink-ghost);
+}
+
+.gift-drawer-foot p {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--ink-faint);
+}

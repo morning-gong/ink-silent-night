@@ -1,0 +1,227 @@
+/* 加载层、飘过式礼签通知、首次轻提示、静态降级画卷 */
+.loading {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  transition: opacity 1.05s ease, visibility 1.05s;
+}
+
+.loading.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loading .inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.ink-drop {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ink);
+  animation: drop 2.4s ease-in-out infinite;
+}
+
+.loading .label {
+  font-size: 13px;
+  letter-spacing: 0.36em;
+  text-indent: 0.36em;
+  color: var(--ink-faint);
+}
+
+/* 飘过式礼签题字 */
+.gift-tag-toast {
+  position: absolute;
+  top: calc(clamp(18px, 3.5vh, 36px) + env(safe-area-inset-top));
+  left: calc(clamp(14px, 2.4vw, 30px) + env(safe-area-inset-left));
+  z-index: 24;
+  max-width: min(380px, calc(100vw - 104px));
+  animation: toast-in 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.gift-tag-toast-cord {
+  display: block;
+  width: 24px;
+  height: 2px;
+  margin-left: 14px;
+  background: var(--ink-faint);
+}
+
+.gift-tag-toast[data-tone="cinnabar"] .gift-tag-toast-cord {
+  background: var(--cinnabar);
+}
+
+.gift-tag-toast-body {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--glass-border);
+  border-left: 3px solid var(--ink-faint);
+  border-radius: 4px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: var(--shadow);
+}
+
+.gift-tag-toast[data-tone="cinnabar"] .gift-tag-toast-body {
+  border-color: rgba(163, 59, 46, 0.45);
+  border-left: 4px solid var(--cinnabar);
+}
+
+.gift-tag-toast-seal {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 2px;
+  background: var(--ink);
+  color: var(--paper-hi);
+  font-family: var(--font-calligraphy);
+  font-size: 14px;
+}
+
+.gift-tag-toast[data-tone="cinnabar"] .gift-tag-toast-seal {
+  background: var(--cinnabar);
+  color: #faf6ec;
+}
+
+.gift-tag-toast-text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.gift-tag-toast-close {
+  appearance: none;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--ink-faint);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.gift-tag-toast-close:hover {
+  color: var(--ink);
+}
+
+/* 首次访问非阻塞轻提示 */
+.first-hint {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9;
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  cursor: pointer;
+  animation: fade-in 0.6s ease both;
+}
+
+.first-hint-star {
+  top: calc(max(20px, 4.5vh) + env(safe-area-inset-top));
+}
+
+.first-hint-gift {
+  bottom: calc(max(92px, 14vh) + env(safe-area-inset-bottom));
+}
+
+/* 静态水墨降级画卷 */
+.scene-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 50% 42%, var(--paper-hi) 0%, var(--paper) 52%, var(--paper-deep) 100%);
+  animation: fade-in 0.8s ease both;
+}
+
+.fallback-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.fallback-note {
+  position: absolute;
+  left: calc(clamp(16px, 4vw, 56px) + env(safe-area-inset-left));
+  bottom: calc(clamp(112px, 16vh, 164px) + env(safe-area-inset-bottom));
+  z-index: 3;
+  width: min(390px, calc(100vw - 32px));
+  padding: 18px 20px;
+  border: 1px solid var(--glass-border);
+  border-left: 3px solid var(--cinnabar);
+  border-radius: 4px;
+  background: var(--glass-bg);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+  animation: fallback-in 0.9s 0.1s ease both;
+}
+
+.fallback-kicker {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: var(--cinnabar);
+}
+
+.fallback-note h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+
+.fallback-note p {
+  margin: 0 0 8px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+
+.fallback-note .fallback-tip {
+  color: var(--ink-faint);
+  font-size: 12px;
+}
+
+.fallback-retry {
+  margin-top: 8px;
+}

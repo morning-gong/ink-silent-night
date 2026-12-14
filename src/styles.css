@@ -1,0 +1,14 @@
+/*
+ * 样式入口：必须首行导入 tokens.css，其后按层叠顺序导入各区域模块。
+ */
+@import './styles/tokens.css';
+@import './styles/base.css';
+@import './styles/masthead.css';
+@import './styles/gift-tag.css';
+@import './styles/snow-globe.css';
+@import './styles/bell-envelope.css';
+@import './styles/greeting.css';
+@import './styles/popup-guide.css';
+@import './styles/overlays.css';
+@import './styles/error.css';
+@import './styles/responsive.css';

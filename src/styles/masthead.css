@@ -1,0 +1,66 @@
+/* 底部居中横排标题：位于水墨礼盒下方，铃铛与信封之间 */
+.masthead {
+  position: absolute;
+  bottom: calc(max(18px, 3.2vh) + env(safe-area-inset-bottom));
+  left: 50%;
+  z-index: 5;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100vw - 152px);
+  text-align: center;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0;
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.masthead[data-revealed="1"] {
+  opacity: 1;
+}
+
+.masthead[data-dispersed="1"] {
+  opacity: 0.44;
+}
+
+.masthead[data-hidden="1"] {
+  opacity: 0;
+}
+
+.masthead .title {
+  margin: 0;
+  font-family: var(--font-calligraphy);
+  font-size: var(--text-title-desktop);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: 0.16em;
+  text-indent: 0.16em;
+  color: var(--ink);
+  white-space: nowrap;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1.15s cubic-bezier(0.22, 1, 0.36, 1), color 0.5s ease;
+}
+
+.masthead[data-revealed="1"] .title {
+  clip-path: inset(0 0 0 0);
+}
+
+.masthead .subtitle {
+  margin: 6px 0 0;
+  font-family: var(--font-serif);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.demo-note {
+  margin-top: 6px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: var(--cinnabar);
+  opacity: 0.86;
+  animation: pulse 3s ease-in-out infinite;
+}
